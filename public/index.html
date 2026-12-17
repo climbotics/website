@@ -1,32 +1,35 @@
 <!doctype html>
-<html lang="en-AU">
+<!-- Team section switch: data-team="off" hides the team section, data-team="on" shows it. -->
+<html lang="en-AU" data-team="off">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Climbotics - Building high rises at 4x the speed</title>
-  <meta name="description" content="Climbotics is an Australian company changing how high rises are built.">
+  <meta name="description" content="A physical AI company for high-rise construction.">
   <meta property="og:title" content="Climbotics - Building high rises at 4x the speed">
-  <meta property="og:description" content="Climbotics is an Australian company changing how high rises are built.">
+  <meta property="og:description" content="A physical AI company for high-rise construction.">
   <meta property="og:image" content="https://climbotics.com/assets/og-image.jpg">
   <meta property="og:url" content="https://climbotics.com/">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://climbotics.com/">
-  <link rel="preload" as="image" href="assets/hero.webp" type="image/webp">
+  <link rel="preload" as="image" href="assets/hero.webp" type="image/webp" media="(min-aspect-ratio: 1001/1000)">
+  <link rel="preload" as="image" href="assets/hero-portrait.webp" type="image/webp" media="(max-aspect-ratio: 1/1)">
   <style>
     :root {
       --ink: #f4f1ea;
-      --ink-soft: rgba(244, 241, 234, 0.82);
+      --ink-soft: rgba(244, 241, 234, 0.96);
       --night: #0b1220;
       --blue: #2452e0;
       --blue-hover: #3565f0;
+      --blue-text: #6b9bff;
     }
     * { box-sizing: border-box; margin: 0; }
     html, body { height: 100%; }
     body {
       background: var(--night);
       color: var(--ink);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, "Helvetica Neue", Arial, sans-serif;
       -webkit-font-smoothing: antialiased;
     }
     .hero {
@@ -45,7 +48,7 @@
     }
     .hero picture img {
       object-fit: cover;
-      object-position: 30% 10%;
+      object-position: 50% 0%;
     }
     .hero::after {
       content: "";
@@ -53,8 +56,8 @@
       inset: 0;
       background:
         radial-gradient(ellipse 460px 200px at 0% 0%, rgba(8, 13, 24, 0.82) 0%, rgba(8, 13, 24, 0.6) 45%, rgba(8, 13, 24, 0) 100%),
-        radial-gradient(ellipse 85% 72% at 0% 100%, rgba(8, 13, 24, 0.92) 0%, rgba(8, 13, 24, 0.82) 50%, rgba(8, 13, 24, 0) 100%),
-        linear-gradient(0deg, rgba(8, 13, 24, 0.6) 0%, rgba(8, 13, 24, 0) 40%),
+        radial-gradient(ellipse 90% 78% at 0% 100%, rgba(8, 13, 24, 0.95) 0%, rgba(8, 13, 24, 0.88) 55%, rgba(8, 13, 24, 0) 100%),
+        linear-gradient(0deg, rgba(8, 13, 24, 0.7) 0%, rgba(8, 13, 24, 0) 45%),
         linear-gradient(180deg, rgba(8, 13, 24, 0.35) 0%, rgba(8, 13, 24, 0) 18%);
     }
     .brand, .content { position: relative; z-index: 1; }
@@ -91,16 +94,16 @@
       text-wrap: pretty;
     }
     .hiring {
-      margin-top: 2.4rem;
+      margin-top: 0.5rem;
       max-width: 34em;
-      font-size: 0.95rem;
+      font-size: 1rem;
       line-height: 1.5;
       color: var(--ink-soft);
       text-shadow: 0 1px 16px rgba(0, 0, 0, 0.5);
     }
     .cta {
       align-self: flex-start;
-      margin-top: 0.9rem;
+      margin-top: 1.9rem;
       display: inline-flex;
       align-items: center;
       gap: 0.6em;
@@ -116,16 +119,65 @@
     .cta:hover { background: var(--blue-hover); transform: translateY(-1px); }
     .cta:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
     .cta svg { width: 1.1em; height: 1.1em; }
-    @media (max-aspect-ratio: 1/1) {
-      .hero picture img { object-position: 50% 0%; }
+    html:not([data-team="on"]) .team { display: none; }
+    .team {
+      border-top: 1px solid rgba(244, 241, 234, 0.1);
+      padding: clamp(56px, 9vh, 104px) clamp(16px, 6vw, 88px);
     }
-    @media (max-width: 640px) {
-      .hero picture img { object-position: 50% 0%; }
+    .team-inner { max-width: 1180px; }
+    .team h2 {
+      font-size: clamp(1.7rem, 3vw, 2.4rem);
+      font-weight: 750;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+    .team-grid {
+      list-style: none;
+      padding: 0;
+      margin-top: 2.2rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      display: flex;
+      flex-direction: column;
+      padding: 24px;
+      background: rgba(244, 241, 234, 0.04);
+      border: 1px solid rgba(244, 241, 234, 0.12);
+      border-radius: 3px;
+    }
+    .card-photo {
+      display: block;
+      width: 112px;
+      height: 112px;
+      border-radius: 3px;
+      object-fit: cover;
+      background: rgba(244, 241, 234, 0.08);
+    }
+    .card-photo--empty { display: grid; place-items: center; }
+    .card-photo--empty svg { width: 64px; height: 64px; fill: rgba(244, 241, 234, 0.3); }
+    .card-name { margin-top: 1.1rem; font-size: 1.2rem; font-weight: 650; line-height: 1.25; }
+    .card-role { margin-top: 0.25rem; font-size: 0.95rem; font-weight: 600; color: var(--blue-text); }
+    .card-bio { margin-top: 0.8rem; margin-bottom: 1.1rem; font-size: 0.98rem; line-height: 1.5; color: var(--ink-soft); }
+    .card-link {
+      margin-top: auto;
+      align-self: flex-start;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--blue-text);
+      text-decoration: none;
+    }
+    .card-link:hover { text-decoration: underline; }
+    .card-link:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+    @media (max-aspect-ratio: 1/1), (max-width: 640px) {
       .hero::after {
         background:
           radial-gradient(ellipse 300px 140px at 0% 0%, rgba(8, 13, 24, 0.8) 0%, rgba(8, 13, 24, 0.55) 45%, rgba(8, 13, 24, 0) 100%),
-          linear-gradient(180deg, rgba(8, 13, 24, 0.5) 0%, rgba(8, 13, 24, 0.15) 14%, rgba(8, 13, 24, 0.15) 26%, rgba(8, 13, 24, 0.8) 46%, rgba(8, 13, 24, 0.92) 100%);
+          linear-gradient(180deg, rgba(8, 13, 24, 0.45) 0%, rgba(8, 13, 24, 0.1) 12%, rgba(8, 13, 24, 0.1) 27%, rgba(8, 13, 24, 0.88) 41%, rgba(8, 13, 24, 0.94) 100%);
       }
+    }
+    @media (max-width: 640px) {
       .content { justify-content: flex-end; padding-bottom: 14vh; }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -137,21 +189,76 @@
 <body>
   <main class="hero">
     <picture>
+      <source media="(max-aspect-ratio: 1/1)" srcset="assets/hero-portrait.webp" type="image/webp">
+      <source media="(max-aspect-ratio: 1/1)" srcset="assets/hero-portrait.jpg" type="image/jpeg">
       <source srcset="assets/hero.webp" type="image/webp">
-      <img src="assets/hero.jpg" alt="A high-rise tower under construction, seen from a city street at dusk" fetchpriority="high">
+      <img src="assets/hero.jpg" alt="The top of a high-rise tower under construction at dusk, with a blue-lit deck" fetchpriority="high">
     </picture>
 
     <div class="brand"><img src="assets/logo-reversed.png" alt="Climbotics" width="638" height="160"></div>
 
     <div class="content">
       <h1>Building high rises at 4x the speed</h1>
-      <p class="sub">Climbotics is an Australian company changing how high rises are built.</p>
-      <p class="hiring">We&rsquo;re hiring world class talent. If that&rsquo;s you, get in touch.</p>
+      <p class="sub">A physical AI company for high&#8209;rise construction.</p>
+      <p class="hiring">We&rsquo;re hiring world&#8209;class talent. If that&rsquo;s you, get in touch.</p>
       <a class="cta" href="mailto:info@climbotics.com">
         Get in touch
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>
     </div>
   </main>
+
+  <!-- Team section. Shown only when the <html> tag at the top says data-team="on". -->
+  <section class="team" id="team" aria-labelledby="team-heading">
+    <div class="team-inner">
+      <h2 id="team-heading">Team</h2>
+      <ul class="team-grid">
+        <!-- TEAM CARDS START -->
+          <li class="card">
+            <div class="card-photo card-photo--empty"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="24" r="11"/><path d="M10 58c2-13 11-19 22-19s20 6 22 19z"/></svg></div>
+            <h3 class="card-name">Name Surname</h3>
+            <p class="card-role">Title</p>
+            <p class="card-bio">One line of background, fifteen words maximum.</p>
+            <a class="card-link" href="#">LinkedIn <span aria-hidden="true">&#8599;</span></a>
+          </li>
+          <li class="card">
+            <div class="card-photo card-photo--empty"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="24" r="11"/><path d="M10 58c2-13 11-19 22-19s20 6 22 19z"/></svg></div>
+            <h3 class="card-name">Name Surname</h3>
+            <p class="card-role">Title</p>
+            <p class="card-bio">One line of background, fifteen words maximum.</p>
+            <a class="card-link" href="#">LinkedIn <span aria-hidden="true">&#8599;</span></a>
+          </li>
+          <li class="card">
+            <div class="card-photo card-photo--empty"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="24" r="11"/><path d="M10 58c2-13 11-19 22-19s20 6 22 19z"/></svg></div>
+            <h3 class="card-name">Name Surname</h3>
+            <p class="card-role">Title</p>
+            <p class="card-bio">One line of background, fifteen words maximum.</p>
+            <a class="card-link" href="#">LinkedIn <span aria-hidden="true">&#8599;</span></a>
+          </li>
+          <li class="card">
+            <div class="card-photo card-photo--empty"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="24" r="11"/><path d="M10 58c2-13 11-19 22-19s20 6 22 19z"/></svg></div>
+            <h3 class="card-name">Name Surname</h3>
+            <p class="card-role">Title</p>
+            <p class="card-bio">One line of background, fifteen words maximum.</p>
+            <a class="card-link" href="#">LinkedIn <span aria-hidden="true">&#8599;</span></a>
+          </li>
+          <li class="card">
+            <div class="card-photo card-photo--empty"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="24" r="11"/><path d="M10 58c2-13 11-19 22-19s20 6 22 19z"/></svg></div>
+            <h3 class="card-name">Name Surname</h3>
+            <p class="card-role">Title</p>
+            <p class="card-bio">One line of background, fifteen words maximum.</p>
+            <a class="card-link" href="#">LinkedIn <span aria-hidden="true">&#8599;</span></a>
+          </li>
+          <li class="card">
+            <div class="card-photo card-photo--empty"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="24" r="11"/><path d="M10 58c2-13 11-19 22-19s20 6 22 19z"/></svg></div>
+            <h3 class="card-name">Name Surname</h3>
+            <p class="card-role">Title</p>
+            <p class="card-bio">One line of background, fifteen words maximum.</p>
+            <a class="card-link" href="#">LinkedIn <span aria-hidden="true">&#8599;</span></a>
+          </li>
+        <!-- TEAM CARDS END -->
+      </ul>
+    </div>
+  </section>
 </body>
 </html>
