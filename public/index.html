@@ -9,12 +9,33 @@
   <meta property="og:title" content="Climbotics - Building high rises at 4x the speed">
   <meta property="og:description" content="A physical AI company for high-rise construction.">
   <meta property="og:image" content="https://climbotics.com/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta property="og:site_name" content="Climbotics">
   <meta property="og:url" content="https://climbotics.com/">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://climbotics.com/">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="preload" as="image" href="assets/hero.webp" type="image/webp" media="(min-aspect-ratio: 1001/1000)">
   <link rel="preload" as="image" href="assets/hero-portrait.webp" type="image/webp" media="(max-aspect-ratio: 1/1)">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Climbotics",
+    "url": "https://climbotics.com/",
+    "logo": "https://climbotics.com/assets/icon-512.png",
+    "description": "A physical AI company for high-rise construction.",
+    "email": "info@climbotics.com",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Sydney",
+      "addressCountry": "AU"
+    }
+  }
+  </script>
   <style>
     :root {
       --ink: #f4f1ea;
@@ -25,8 +46,11 @@
       --blue-text: #6b9bff;
     }
     * { box-sizing: border-box; margin: 0; }
-    html, body { height: 100%; }
     body {
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
       background: var(--night);
       color: var(--ink);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, "Helvetica Neue", Arial, sans-serif;
@@ -34,8 +58,7 @@
     }
     .hero {
       position: relative;
-      min-height: 100vh;
-      min-height: 100svh;
+      flex: 1 0 auto;
       display: flex;
       flex-direction: column;
       overflow: hidden;
@@ -119,7 +142,33 @@
     .cta:hover { background: var(--blue-hover); transform: translateY(-1px); }
     .cta:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
     .cta svg { width: 1.1em; height: 1.1em; }
+    .img-note {
+      position: absolute;
+      z-index: 1;
+      right: clamp(16px, 6vw, 88px);
+      bottom: 18px;
+      font-size: 0.75rem;
+      letter-spacing: 0.04em;
+      color: rgba(244, 241, 234, 0.72);
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6);
+    }
+    .site-footer {
+      border-top: 1px solid rgba(244, 241, 234, 0.1);
+      padding: 16px clamp(16px, 6vw, 88px);
+      font-size: 0.8rem;
+      line-height: 1.6;
+      color: rgba(244, 241, 234, 0.72);
+    }
+    .site-footer span { white-space: nowrap; }
+    .site-footer a { color: inherit; text-decoration: none; }
+    .site-footer a:hover { text-decoration: underline; }
+    @media (max-width: 480px) {
+      .site-footer .sep { display: none; }
+      .site-footer a { display: block; }
+    }
+    .site-footer a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
     html:not([data-team="on"]) .team { display: none; }
+    html[data-team="on"] .hero { min-height: 100vh; min-height: 100svh; }
     .team {
       border-top: 1px solid rgba(244, 241, 234, 0.1);
       padding: clamp(56px, 9vh, 104px) clamp(16px, 6vw, 88px);
@@ -206,6 +255,8 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>
     </div>
+
+    <p class="img-note">Artist&rsquo;s impression</p>
   </main>
 
   <!-- Team section. Shown only when the <html> tag at the top says data-team="on". -->
@@ -260,5 +311,10 @@
       </ul>
     </div>
   </section>
+
+  <footer class="site-footer">
+    <p><span>&copy; <span id="year">2026</span> Climbotics</span> &middot; <span>Sydney, Australia</span><span class="sep"> &middot; </span><a href="mailto:info@climbotics.com">info@climbotics.com</a></p>
+  </footer>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
 </body>
 </html>
